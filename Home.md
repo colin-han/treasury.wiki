@@ -67,4 +67,4 @@ void restoreToOverwriteEntities() {
     );
 }
 ```
-此例会读取备份文件，并将备份文件中的`id`为`1`的`article`的内容还原到当前数据库中并覆盖`id`为`1001`的记录。`article 1001`原有的引用将会被清除。如果想覆盖原有记录，请参考 (SUID)
+此例会读取备份文件，并将备份文件中的`id`为`1`的`article`的内容还原到当前数据库中并覆盖`id`为`1001`的记录。`article 1001`原有的引用将会被清除。如果想覆盖原有记录，请参考 [[(SUID) Scoped Unique Identifier]]
