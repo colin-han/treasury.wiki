@@ -38,7 +38,7 @@ public class TestModel extends BaseModelBuilder {
 void backup() {
     Treasury.backup(
             new TestModel(),
-            Arrays.asList(new EntitiesRef("main-db", "article", Collections.singletonList("1"))),
+            Arrays.asList(new EntitiesRef("main-db", "article", Arrays.asList("1"))),
             new LocalStorage(Paths.get("./backup/article-1.zip"))
     );
 }
@@ -67,7 +67,7 @@ void restoreToOverwriteEntities() {
     );
 }
 ```
-此例会读取备份文件，并将备份文件中的`id`为`1`的`article`的内容还原到当前数据库中并覆盖`id`为`1001`的记录。`article 1001`原有的引用将会被清除。如果想覆盖原有记录，请参考 [[(SUID) Scoped Unique Identifier]]
+此例会读取备份文件，并将备份文件中的`id`为`1`的`article`的内容还原到当前数据库中并覆盖`id`为`1001`的记录。`article 1001`原有的引用将会被清除。如果想覆盖原有记录，请参考 [[SUID|core_suid]]
 
 # 数据源
 Treasury的设计都是基于抽象的数据概念，并不和特定的数据库或数据存储格式相绑定。因此，从设计之初，就考虑了支持多种关系型数据库、非关系型数据库、文件存储、云存储等数据来源。目前实现并得到验证的有：
