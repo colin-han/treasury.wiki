@@ -81,4 +81,4 @@ Treasury的设计都是基于抽象的数据概念，并不和特定的数据库
 目前的设计中包含了[hasMany](relation/has-many)、[dependsOn](relation/depends-on)和[referencesTo](relation/references-to)三种关系的定义，并且在已有数据源上实现了响应的功能。此三种关系都是基于字段值到主键的引用，可以覆盖大多数应用场景。有些时候，需要更加引用关系，请参考：[自定义关系](relation/custom)
 
 # 钩子
-除了以上的数据源和关系的自定义能力，在Treasury引擎的执行各个阶段，还预留了对应的钩子函数，通过这些钩子函数，实现对过程更精确的控制。请参考[[主要概念|core/concept]]、[执行过程](core/stages)和[hooks](core/hooks).
+除了以上的数据源和关系的自定义能力，在Treasury引擎的执行各个阶段，还预留了对应的钩子函数，通过这些钩子函数，实现对过程更精确的控制。请参考[主要概念](/core/concept)、[执行过程](core/stages)和[hooks](core/hooks).
