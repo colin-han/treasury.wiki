@@ -32,3 +32,39 @@ public class TestModel extends BaseModelBuilder {
 * `article`对`reference`有一个一对多的关系，外键字段为`article_id`。
 * `reference`对`article-catalog`中的子集`section`有一个依赖，外键字段为`section_id`.
 
+# 使用模型进行数据备份和恢复
+## 备份
+```java
+void backup() {
+    Treasury.backup(
+            new TestModel(),
+            Arrays.asList(new EntitiesRef("main-database", "article", Collections.singletonList("1"))),
+            new LocalStorage(Paths.get("./backup/article-1.zip"))
+    );
+}
+```
+TreasuryEngine可以通过一个或一组根节点，基于模型中定义的引用关系，将所有相关的实体备份到zip文件中。在这个例子中，我们会将`id`为`1`的`article`、该文的所有`reference`、以及引用中提及的`section`和其所属`article-catalog`一起保存到`./backup/article-1.zip`文件中。
+
+## 还原为一个新实体
+```java
+void restoreAsNewEntities() {
+    Treasury.restore(
+            new TestModel(),
+            new LocalStorage(Paths.get("./backup/article-1.zip"))
+    );
+}
+```
+此例中会读取之前备份的`article-1.zip`文件，在当前数据库中新建一套备份的实体。新实体可能会有不同的id值，但各实体之间的引用关系维持不变。
+
+## 还原并覆盖一个已有实体
+```java
+void restoreToOverwriteEntities() {
+    Treasury.restore(
+            new TestModel(),
+            new LocalStorage(Paths.get("./backup/article-1.zip"))
+            new EntityMap()
+                    .add("main-database", "article", "1", "1001")
+    );
+}
+```
+此例会读取备份文件，并将备份文件中的`id`为`1`的`article`的内容还原到当前数据库中并覆盖`id`为`1001`的记录。`article 1001`原有的引用将会被清除。如果想覆盖原有记录，请参考([SUID] Scoped Unique IDentifier)
