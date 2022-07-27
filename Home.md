@@ -9,15 +9,15 @@ public class TestModel extends BaseModelBuilder {
     @Override
     protected List<SchemaBuilder> getSchemas() {
         return Arrays.asList(
-                new PGSchema("main-database", Arrays.asList(
+                new PGSchema("main-db", Arrays.asList(
                         new PGTable("article")
                                 .hasMany("reference").through("article_id")
                         ,
                         new PGTable("reference")
-                                .dependsOn("main-documents", "article-catalog", "section").through("section_id")
+                                .dependsOn("docs", "catalog", "section").through("section_id")
                 )),
-                new MGSchema("main-documents", Arrays.asList(
-                        new MGCollection("article-catalog", Arrays.asList(
+                new MGSchema("docs", Arrays.asList(
+                        new MGCollection("catalog", Arrays.asList(
                                 new MGSubCollection("section", "$..section")
                         ))
                 ))
@@ -26,11 +26,11 @@ public class TestModel extends BaseModelBuilder {
 }
 ```
 数据库模型描述，使用Java语言实现。通过描述数据库实体以及实体之间的关系。从而被TreasureEngine使用了解数据的组织结构，实现数据提取、备份以及数据引用关系的维护。简单解释一下上面的例子：
-* 我们定义了一个Postgres数据库，一个MongoDB数据库
+* 我们定义了一个Postgres数据库`main-db`，一个MongoDB数据库`docs`。
 * Postgres数据库包含两个表`article`和`reference`。
-* MongoDB数据库中包含一个集合`article-catalog`，其中包含一个`section`的子集，这个子集可以从文档中通过[[JSONPath|https://support.smartbear.com/alertsite/docs/monitors/api/endpoint/jsonpath.html]] `$..section`获得。
+* MongoDB数据库中包含一个集合`catalog`，其中包含一个`section`的子集，这个子集可以从文档中通过[[JSONPath|https://support.smartbear.com/alertsite/docs/monitors/api/endpoint/jsonpath.html]] `$..section`获得。
 * `article`对`reference`有一个一对多的关系，外键字段为`article_id`。
-* `reference`对`article-catalog`中的子集`section`有一个依赖，外键字段为`section_id`.
+* `reference`对`catalog`中的子集`section`有一个依赖，外键字段为`section_id`.
 
 # 使用模型进行数据备份和恢复
 ## 备份
@@ -38,7 +38,7 @@ public class TestModel extends BaseModelBuilder {
 void backup() {
     Treasury.backup(
             new TestModel(),
-            Arrays.asList(new EntitiesRef("main-database", "article", Collections.singletonList("1"))),
+            Arrays.asList(new EntitiesRef("main-db", "article", Collections.singletonList("1"))),
             new LocalStorage(Paths.get("./backup/article-1.zip"))
     );
 }
@@ -63,7 +63,7 @@ void restoreToOverwriteEntities() {
             new TestModel(),
             new LocalStorage(Paths.get("./backup/article-1.zip"))
             new EntityMap()
-                    .add("main-database", "article", "1", "1001")
+                    .add("main-db", "article", "1", "1001")
     );
 }
 ```
