@@ -1,7 +1,7 @@
 # 主要概念
 
 ## 模型
-（model.png)
+[[model.png]]
 Treasury围绕一个面向备份还原的数据模型定义运行，模型主要由`Model`、`Schema`、`Library`和`SubLibrary`组成。`Library`和`SubLibrary`之间由`Relation`连接。另外还有`Entity`和`SubEntity`分别代表了`Library`和`SubLibrary`中存在的单个实体。而`EntityData`接口是操作实体内部数据的入口。
 
 下面详细介绍这个几个核心模型。
