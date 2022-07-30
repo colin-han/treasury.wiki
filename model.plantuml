@@ -1,4 +1,13 @@
 @startuml
+
+skinparam backgroundColor dimgray
+skinparam Shadowing true
+skinparam ArrowThickness 2
+'skinparam arrowColor SkyBlue
+'skinparam classBorderColor SkyBlue
+'skinparam ClassFontColor deepSkyBlue
+
+
 together {
     interface Model 
     interface Schema
