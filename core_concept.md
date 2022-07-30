@@ -28,3 +28,17 @@ DSL层主要包含如下的类型：
 在Library和SubLibrary上，定义了`hasMany`、`dependsOn`、`referenceTo`等链式方法，用来描述Library、SubLibrary之间的关系。
 
 ## 运行时
+运行时即驱动整个过程运行的主要部件，运行时的概念相对比较多，下面一一列举：
+* `Treasury`: 接口层，对外提供`backup`、`restore`、`clear`等接口，是业务的主入口
+* `Context`: 运行上下文，其中包含了此次运行所需要的大多数设置、数据、事务、缓存等，context对象被确保能够被运行时的所有对象访问到。系统中分别有`BackupContext`、`RestoreContext`、`ClearContext`等具体类，分别对应各自业务需求。
+* `Option`: 运行设置，对应具体业务，分别有`BackupOption`、`RestoreOption`、`ClearOption`等具体类。
+* `Result`: 运行结果，其中包含日志，id映射等信息。对应具体业务，分别有`BackupResult`、`RestoreResult`、`ClearResult`等
+* `Engine`: 业务的具体实现类，封装了这个业务的主要执行流程。包含：`BackupEngine`、`RestoreEngine`、`ClearEngine`等
+* `Transaction`: 事务管理对象，封装了事务管理相关逻辑，并提供`registerRollbackAction`和`registerSuccessAction`实现对没有事务支持的数据源的事务管理。
+* `Provider`: 提供者，提供系统运行所必须的功能组件。例如：
+  * `StorageProvider`: 用来存储备份结果或还原源
+  * `TransactionProvider`: 用来为特定的数据源提供事务支持 // TO BE RESEARCH
+* `Hook`: 钩子，用来对具体执行细节进行定制的接口。针对不同的业务，系统分别定义了`BackupHook`、`RestoreHook`、`ClearHook`。
+* `Logger`: 日志组件，记录运行日志
+* `Monitor`: 监控组件，记录运行状态
+

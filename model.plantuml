@@ -1,0 +1,35 @@
+@startuml
+together {
+    interface Model 
+    interface Schema
+    interface Library
+    interface SubLibrary
+}
+
+interface Relation
+
+Model *-r-> Schema
+Schema *-r-> Library
+Library *-r-> SubLibrary
+Library *-u-> Relation
+SubLibrary *-u-> Relation
+Relation ..> Library
+Relation ..> SubLibrary
+
+class PostgresSchema
+class PostgresTable
+
+PostgresSchema -u-|> Schema
+PostgresTable -u-|> Library
+
+class MongoDatabase
+class MongoCollection
+class MongoSubCollection
+
+MongoDatabase -u-|> Schema
+MongoCollection -u-|> Library
+MongoSubCollection -u-|> SubLibrary
+
+hide circle
+
+@enduml
